@@ -1,0 +1,13 @@
+﻿# CMake generated
+**/cmake-build-debug/
+**/build/
+# Build outputs
+*.exe
+*.o
+*.obj
+# Google Test generated
+**/test-results/
+# Doxygen
+/docs/html/
+# IDE
+.idea/

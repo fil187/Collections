@@ -1,0 +1,28 @@
+﻿# Introduction
+
+A collection of my implementations of some data structures.<br>
+This project and the individual subprojects were built as part of a learning exercise.<br> The project gave me practical experience with:
+
+- Data structures and there inner workings
+- Memory management in C++
+- Templating and concepts in C++
+- Abstraction and Doxygen documentation
+- Contractual programming
+- Building tools, `Make` and `CMake`
+- Testing with GoogleTest
+- GitHub Actions/CI
+- Sharing of libraries in C++
+
+## Projects
+
+This repo groups up and builds upon the following projects:
+
+- [MyString](https://github.com/fil187/MyString)
+- [MyVector](https://github.com/fil187/MyVec)
+- [MyDeque](https://github.com/fil187/MyDeque)
+- [MyLinkedList](https://github.com/fil187/MyLinkedList)
+- [MyHashSet](https://github.com/fil187/MyHashSet)
+- [MyHashMap](https://github.com/fil187/MyHashMap)
+- [MyBinaryTreeSet](https://github.com/fil187/MyBTreeSet)
+- [MyBinaryTreeMap](https://github.com/fil187/MyBTreeMap)
+- [MyHeap](https://github.com/fil187/MyHeap)
