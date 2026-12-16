@@ -35,4 +35,4 @@ jobs:
         uses: EnricoMi/publish-unit-test-result-action@v2
         if: always()
         with:
-          files: build/tests/test-results
+          files: build/tests/test-results/**/*.xml
