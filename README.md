@@ -15,6 +15,8 @@ This project and the individual subprojects were built as part of a learning exe
 - GitHub Actions/CI
 - Sharing of libraries in C++
 
+[See also](https://fil187.github.io/Collections/) the documentation for this project.
+
 ## Projects
 
 This repo groups up and builds upon the following projects:
