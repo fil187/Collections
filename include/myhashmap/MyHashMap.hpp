@@ -24,8 +24,6 @@
 template <HashMapKey T, HashMapValue F>
 class MyHashMap {
 
-private:
-
     HashMapEntry<T, F>* data;
     size_t capacity;
     size_t size;
@@ -38,7 +36,9 @@ public:
      *
      * @throw std::bad_alloc if the allocation fails.
      */
-    MyHashMap(): MyHashMap(DEFAULT_CAPACITY) {}
+    MyHashMap() :
+        MyHashMap(DEFAULT_CAPACITY)
+    {}
 
     /**
      * @brief Construct an empty map with the specified capacity.
@@ -48,7 +48,9 @@ public:
      * @throw std::invalid_argument if capacity is not a power of 2.
      * @throw std::bad_alloc if the allocation fails.
      */
-    MyHashMap(size_t capacity): capacity(capacity), size(0) {
+    explicit MyHashMap(size_t capacity) :
+        capacity(capacity), size(0)
+    {
         if (capacity == 0)
             throw std::invalid_argument("capacity must be greater than 0");
         if ((capacity & (capacity - 1)) != 0)

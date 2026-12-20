@@ -23,8 +23,6 @@
 template <HashSetKey T>
 class MyHashSet {
 
-private:
-
     HashSetEntry<T>* data;
     size_t capacity;
     size_t size;
@@ -38,7 +36,9 @@ public:
      *
      * @throw std::bad_alloc if the allocation fails.
      */
-    MyHashSet(): MyHashSet(DEFAULT_CAPACITY) {}
+    MyHashSet() :
+        MyHashSet(DEFAULT_CAPACITY)
+    {}
 
     /**
      * @brief Construct an empty set with the specified capacity.
@@ -48,7 +48,9 @@ public:
      * @throw std::invalid_argument if capacity is not a power of 2.
      * @throw std::bad_alloc if the allocation fails.
      */
-    MyHashSet(size_t capacity): capacity(capacity), size(0) {
+    explicit MyHashSet(size_t capacity) :
+        capacity(capacity), size(0)
+    {
         if (capacity == 0)
             throw std::invalid_argument("capacity must be greater than 0");
         if ((capacity & (capacity - 1)) != 0)
@@ -142,8 +144,8 @@ public:
      */
     bool contains(const T& value) const {
 
-        size_t hash = std::hash<T>{}(value);
-        size_t idx = hash & (capacity - 1);
+        const size_t hash = std::hash<T>{}(value);
+        const size_t idx = hash & (capacity - 1);
         size_t distance = 0;
 
         for (size_t i = idx; i < idx + capacity; i++) {

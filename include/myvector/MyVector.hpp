@@ -13,18 +13,17 @@
  * @invariant `capacity > 0`
  * @invariant `size <= capacity`
  * @invariant `data != nullptr`
- * @invariant `size` is always greater then 25% of capacity iff `capacity <= DEFAULT_CAPACITY`
+ * @invariant `size` is always greater than 25% of capacity iff `capacity <= DEFAULT_CAPACITY`
  * @invariant data points to an allocated array of exactly `capacity` elements `T`.
  */
 template <std::copyable T>
 class MyVector {
 
-private:
-
     T* data;
     size_t capacity;
     size_t size;
-    static constexpr size_t DEFAULT_CAPACITY = 100;
+
+    static constexpr size_t DEFAULT_CAPACITY = 128;
 
 public:
 
@@ -33,7 +32,9 @@ public:
      *
      * @throw std::bad_alloc if the allocation fails
      */
-    MyVector() : MyVector(DEFAULT_CAPACITY) {}
+    MyVector() :
+        MyVector(DEFAULT_CAPACITY)
+    {}
 
     /**
      * @brief Construct an empty vector with the specified capacity.
@@ -42,7 +43,9 @@ public:
      * @throw std::invalid_argument if `capacity == 0`
      * @throw std::bad_alloc if the allocation fails
      */
-    MyVector(size_t capacity) : capacity(capacity), size(0) {
+    explicit MyVector(size_t capacity) :
+        capacity(capacity), size(0)
+    {
         if (capacity == 0)
             throw std::invalid_argument("capacity must be greater than 0");
 
@@ -60,7 +63,9 @@ public:
      * @param source The array whose contents are copied into this vector.
      * @param size The number of elements in `source`.
      */
-    MyVector(const T* source, size_t size) : capacity(std::max(size << 1, DEFAULT_CAPACITY)), size(size) {
+    MyVector(const T* source, size_t size) :
+        capacity(std::max(size << 1, DEFAULT_CAPACITY)), size(size)
+    {
         if (source == nullptr)
             throw std::invalid_argument("source can not be NULL");
 
@@ -78,7 +83,9 @@ public:
      * @throw std::bad_alloc if the allocation fails
      * @param source The vector whose contents are copied into this vector.
      */
-    MyVector(const MyVector& source) : capacity(source.capacity), size(source.size) {
+    MyVector(const MyVector& source) :
+        capacity(source.capacity), size(source.size)
+    {
         data = new T[source.capacity];
         std::copy(source.data, source.data + source.size, data);
     }
@@ -181,6 +188,7 @@ public:
 
     /**
      * @brief Sorts the vector in increasing order
+     *
      * @note This function is only available when `T` models `std::totally_ordered`.
      *
      * @par Complexity

@@ -18,7 +18,9 @@ struct HashMapEntry {
     /**
      * @brief Constructs an empty entry.
      */
-    HashMapEntry(): state(Empty), distance(0) {}
+    HashMapEntry():
+        state(Empty), distance(0)
+    {}
 };
 
 #endif //COLLECTIONS_ENTRY_HPP

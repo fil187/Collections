@@ -23,11 +23,10 @@
 template <std::totally_ordered T>
 class MyHeap {
 
-private:
-
     T* data;
     size_t capacity;
     size_t size;
+
     static constexpr size_t DEFAULT_CAPACITY = 128;
 
 public:
@@ -37,7 +36,9 @@ public:
      *
      * @throw std::bad_alloc if the allocation fails
      */
-    MyHeap() : MyHeap(DEFAULT_CAPACITY) {}
+    MyHeap() :
+        MyHeap(DEFAULT_CAPACITY)
+    {}
 
     /**
      * @brief Construct an empty heap with the specified capacity.
@@ -46,7 +47,9 @@ public:
      * @throw std::invalid_argument if `capacity == 0`
      * @throw std::bad_alloc if the allocation fails
      */
-    MyHeap(size_t capacity) : capacity(capacity), size(0) {
+    MyHeap(size_t capacity) :
+        capacity(capacity), size(0)
+    {
         if (capacity == 0)
             throw std::invalid_argument("capacity must be greater than 0");
 
@@ -63,7 +66,9 @@ public:
      * @throw std::bad_alloc if the allocation fails
      * @param source The heap whose contents are copied into this heap.
      */
-    MyHeap(const MyHeap<T>& source) : capacity(source.capacity), size(source.size) {
+    MyHeap(const MyHeap<T>& source) :
+        capacity(source.capacity), size(source.size)
+    {
         data = new T[source.capacity];
         std::copy(source.data, source.data + source.size, data);
     }
@@ -195,10 +200,11 @@ private:
 
     /**
      * @return The index of the parent of `data[index]`
+     *
      * @pre `index != 0`
      * @pre index is in bounds.
      */
-    size_t get_parent(size_t index) const {
+    static size_t get_parent(size_t index) {
         if (index % 2 == 0)
             return (index / 2) - 1;
         else
@@ -210,7 +216,7 @@ private:
      *
      * @return The index of the left child of the element at `index`.
      */
-    size_t get_left_child(size_t index) const {
+    static size_t get_left_child(size_t index) {
         return 1 + 2 * index;
     }
 
@@ -219,7 +225,7 @@ private:
      *
      * @return the index of the right child of the element at `index`.
      */
-    size_t get_right_child(size_t index) const {
+    static size_t get_right_child(size_t index) {
         return 2 + 2 * index;
     }
 

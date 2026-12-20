@@ -19,14 +19,18 @@ struct LinkedListNode {
     /**
      * @brief Constructs a node storing `value`.
      */
-    LinkedListNode(T value) : value(value), next(nullptr), previous(nullptr) {}
+    LinkedListNode(T value) :
+        value(value), next(nullptr), previous(nullptr)
+    {}
 
     /**
      * @brief Constructs a node storing `value` following the node `previous`.
      *
      * @post This node and previous follow the invariant.
      */
-    LinkedListNode(T value, LinkedListNode<T>* previous) : value(value), next(nullptr), previous(previous) {
+    LinkedListNode(T value, LinkedListNode<T>* previous) :
+        value(value), next(nullptr), previous(previous)
+    {
         previous->next = this;
     }
 
@@ -36,7 +40,9 @@ struct LinkedListNode {
      * @post This node and `previous` follow the invariant.
      * @post This node and `next` follow the invariant.
      */
-    LinkedListNode(T value, LinkedListNode<T>* next, LinkedListNode<T>* previous) : value(value), next(next), previous(previous) {
+    LinkedListNode(T value, LinkedListNode<T>* next, LinkedListNode<T>* previous) :
+        value(value), next(next), previous(previous)
+    {
         next->previous = this;
         previous->next = this;
     }

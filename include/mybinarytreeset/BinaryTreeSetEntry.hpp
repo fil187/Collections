@@ -28,7 +28,10 @@ struct BinaryTreeSetEntry {
      * @post `color == red`
      * @post The created entry has no children.
      */
-    BinaryTreeSetEntry(const T& value, BinaryTreeSetEntry<T>* parent): value(value), color(Red), parent(parent), left(nullptr), right(nullptr) {}
+    BinaryTreeSetEntry(const T& value, BinaryTreeSetEntry<T>* parent) :
+        value(value), color(Red), parent(parent), left(nullptr), right(nullptr)
+    {}
+
 };
 
 #endif //COLLECTIONS_ENTRY_HPP

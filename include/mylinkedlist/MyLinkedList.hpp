@@ -20,8 +20,6 @@
 template <typename T>
 class MyLinkedList {
 
-private:
-
     LinkedListNode<T>* head;
     LinkedListNode<T>* tail;
     size_t length;
@@ -31,7 +29,9 @@ public:
     /**
      * @brief Construct an empty list.
      */
-    MyLinkedList() : head(nullptr), tail(nullptr), length(0) {}
+    MyLinkedList() :
+        head(nullptr), tail(nullptr), length(0)
+    {}
 
     /**
      * Constructs a list containing copies of the elements in `source`.
@@ -43,7 +43,9 @@ public:
      * @throw std::bad_alloc if the allocation fails
      * @param source The list whose contents are copied into this list.
      */
-    MyLinkedList(const MyLinkedList& source) : length(0) {
+    MyLinkedList(const MyLinkedList& source) :
+        length(0)
+    {
         for (LinkedListNode<T>* node = source.head; node != nullptr; node = node->next)
             push_back(node->value);
     }
@@ -55,7 +57,9 @@ public:
      * @post All allocated memory owned by `source` are now owned by this list.
      * @post `source` no longer ownes the allocated memory.
      */
-    MyLinkedList(MyLinkedList<T>&& source) noexcept : head(source.head), tail(source.tail), length(source.length) {
+    MyLinkedList(MyLinkedList<T>&& source) noexcept :
+        head(source.head), tail(source.tail), length(source.length)
+    {
         source.head = nullptr;
         source.tail = nullptr;
         source.length = 0;
@@ -272,6 +276,5 @@ public:
     }
 
 };
-
 
 #endif //COLLECTIONS_MYLINKEDLIST_HPP

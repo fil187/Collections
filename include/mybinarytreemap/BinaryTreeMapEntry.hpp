@@ -29,7 +29,10 @@ struct BinaryTreeMapEntry {
      * @post `color == red`
      * @post The created entry has no children.
      */
-    BinaryTreeMapEntry(const T& key, const F& value, BinaryTreeMapEntry<T, F>* parent): key(key), value(value), color(Red), parent(parent), left(nullptr), right(nullptr) {}
+    BinaryTreeMapEntry(const T& key, const F& value, BinaryTreeMapEntry<T, F>* parent) :
+        key(key), value(value), color(Red), parent(parent), left(nullptr), right(nullptr)
+    {}
+
 };
 
 #endif //COLLECTIONS_ENTRY_HPP

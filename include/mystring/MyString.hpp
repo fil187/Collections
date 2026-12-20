@@ -14,8 +14,6 @@
  */
 class MyString {
 
-private:
-
     size_t size;
     size_t capacity;
     char* data;
@@ -29,7 +27,9 @@ public:
      *
      * @throw std::bad_alloc if the allocation fails
      */
-    MyString() : MyString(DEFAULT_CAPACITY) {}
+    MyString() :
+        MyString(DEFAULT_CAPACITY)
+    {}
 
     /**
      * @brief Construct an empty string with the specified capacity.
@@ -38,7 +38,9 @@ public:
      * @throw std::invalid_argument if `capacity == 0`
      * @throw std::bad_alloc if the allocation fails
      */
-    MyString(size_t capacity) : size(0), capacity(capacity) {
+    explicit MyString(const size_t capacity) :
+        size(0), capacity(capacity)
+    {
         if (capacity == 0)
             throw std::invalid_argument("capacity must be greater than 0");
 
@@ -57,7 +59,9 @@ public:
      * @param source The string whose contents are copied into this string.
      * @throw std::bad_alloc if the allocation fails
      */
-    MyString(const std::string& source) : MyString(std::max(DEFAULT_CAPACITY, source.length())) {
+    explicit MyString(const std::string& source) :
+        MyString(std::max(DEFAULT_CAPACITY, source.length()))
+    {
         size = source.length();
         std::copy(source.data(), source.data() + source.length() + 1, data);
     }
@@ -72,7 +76,9 @@ public:
      * @param source The string whose contents are copied into this string.
      * @throw std::bad_alloc if the allocation fails
      */
-    MyString(const MyString& source) : MyString(source.capacity) {
+    MyString(const MyString& source) :
+        MyString(source.capacity)
+    {
         size = source.size;
         std::copy(source.data, source.data + source.size, data);
     }
@@ -120,12 +126,13 @@ public:
      * @post The contents of this string are equal to `source`.
      * @post The length of this string equals the length of the source.
      */
-    void operator=(const std::string& source) {
+    MyString& operator=(const std::string& source) {
         if (capacity <= source.length())
             resize(std::max(2 * capacity, source.length()));
 
         std::copy(source.data(), source.data() + source.length() + 1, data);
         size = source.length();
+        return *this;
     }
 
     /**
@@ -138,9 +145,9 @@ public:
      * @post The contents of this string are equal to `source`.
      * @post The length of this string equals the length of the source.
      */
-    void operator=(const MyString& source) {
+    MyString& operator=(const MyString& source) {
         if (this == &source)
-            return;
+            return *this;
 
         char* old_data = data;
         data = new char[source.capacity];
@@ -148,6 +155,7 @@ public:
         capacity = source.capacity;
         size = source.size;
         delete[] old_data;
+        return *this;
     }
 
     /**
@@ -201,7 +209,7 @@ public:
      * @throw std::out_of_range if i greater than or equal to the length of this string.
      * @return the character at the specified index.
      */
-    char operator[](size_t i) const {
+    char operator[](const size_t i) const {
         if (i >= size)
             throw std::out_of_range("index out of range");
 
@@ -236,27 +244,13 @@ public:
 
         if (source.length() > size)
             return false;
-        if (source.length() == 0)
+        if (source.empty())
             return true;
 
-        auto hash = [] (const char* head, size_t length) {
-            uint64_t hash = 0;
-            for (size_t i = 0; i < length; i++)
-                hash = hash * 131 + static_cast<uint64_t>(head[i]);
-            return hash;
-        };
-
-        auto power = [] (size_t length) {
-            uint64_t power = 1;
-            for (size_t i = 1; i < length; i++)
-                power *= 131;
-            return power;
-        };
-
         const size_t len = source.length();
-        const uint64_t step_back = power(len);
-        uint64_t source_hash = hash(source.data(), len);
-        uint64_t current_hash = hash(data, len);
+        const uint64_t step_back = get_power(len);
+        uint64_t source_hash = get_hash(source.data(), len);
+        uint64_t current_hash = get_hash(data, len);
 
         if (source_hash == current_hash) {
             bool match = true;
@@ -317,6 +311,25 @@ private:
         capacity = new_capacity;
     }
 
+    /**
+     * @return The hash of the given view.
+     */
+    static uint64_t get_hash(const char* head, const size_t length) {
+        uint64_t hash = 0;
+        for (size_t i = 0; i < length; i++)
+            hash = hash * 131 + static_cast<uint64_t>(head[i]);
+        return hash;
+    }
+
+    /**
+     * @return `131^length`
+     */
+    static uint64_t get_power(const size_t length) {
+        uint64_t power = 1;
+        for (size_t i = 1; i < length; i++)
+            power *= 131;
+        return power;
+    }
 };
 
 

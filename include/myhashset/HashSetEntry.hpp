@@ -18,7 +18,9 @@ struct HashSetEntry {
     /**
      * @brief Constructs an empty entry.
      */
-    HashSetEntry(): state(Empty), distance(0) {}
+    HashSetEntry():
+        state(Empty), distance(0)
+    {}
 };
 
 #endif //COLLECTIONS_ENTRY_HPP

@@ -23,8 +23,6 @@
 template <std::totally_ordered T>
 class MyBTreeSet {
 
-private:
-
     BinaryTreeSetEntry<T>* root;
     size_t size;
 
@@ -33,7 +31,9 @@ public:
     /**
      * @brief Constructs an empty set.
      */
-    MyBTreeSet(): root(nullptr), size(0) {}
+    MyBTreeSet() :
+        root(nullptr), size(0)
+    {}
 
     /**
      * @note Copying is disabled because the container owns dynamically
@@ -54,7 +54,9 @@ public:
      * @post All allocated memory owned by `source` are now owned by this set.
      * @post `source` no longer ownes the allocated memory.
      */
-    MyBTreeSet(MyBTreeSet<T>&& source) noexcept : root(source.root), size(source.size) {
+    MyBTreeSet(MyBTreeSet<T>&& source) noexcept :
+        root(source.root), size(source.size)
+    {
         source.root = nullptr;
         source.size = 0;
     }

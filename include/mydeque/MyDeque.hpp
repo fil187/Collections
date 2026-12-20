@@ -21,12 +21,11 @@
 template <std::copyable T>
 class MyDeque {
 
-private:
-
     T* data;
     size_t size;
     size_t head;
     size_t capacity;
+
     static constexpr size_t DEFAULT_CAPACITY = 100;
 
 public:
@@ -36,7 +35,9 @@ public:
      *
      * @throw std::bad_alloc if the allocation fails.
      */
-    MyDeque() : MyDeque(DEFAULT_CAPACITY) {}
+    MyDeque() :
+        MyDeque(DEFAULT_CAPACITY)
+    {}
 
     /**
      * @brief Construct an empty deque with the specified capacity.
@@ -45,7 +46,9 @@ public:
      * @throw std::invalid_argument if `capacity == 0`.
      * @throw std::bad_alloc if the allocation fails.
      */
-    MyDeque(size_t capacity) : size(0), head(0), capacity(capacity) {
+    MyDeque(size_t capacity) :
+        size(0), head(0), capacity(capacity)
+    {
         if (capacity == 0)
             throw std::invalid_argument("capacity must be greater than 0");
 
@@ -63,7 +66,9 @@ public:
      * @param source The array whose contents are copied into this deque.
      * @param size The number of elements in `source`.
      */
-    MyDeque(const T* source, size_t size) : size(size), head(0), capacity(std::max(size << 1, DEFAULT_CAPACITY)) {
+    MyDeque(const T* source, size_t size) :
+        size(size), head(0), capacity(std::max(size << 1, DEFAULT_CAPACITY))
+    {
         if (source == nullptr)
             throw std::invalid_argument("source can not be NULL");
 
@@ -81,7 +86,9 @@ public:
      * @throw std::bad_alloc if the allocation fails.
      * @param source The deque whose contents are copied into this deque.
      */
-    MyDeque(const MyDeque<T>& source) : size(source.size), head(0), capacity(source.capacity) {
+    MyDeque(const MyDeque<T>& source) :
+        size(source.size), head(0), capacity(source.capacity)
+    {
         data = new T[source.capacity];
         for (size_t i = 0; i < source.size; i++) {
             size_t src_idx = (i + source.head) % source.capacity;
@@ -250,7 +257,7 @@ public:
      */
     void sort() requires std::totally_ordered<T> {
         if (head != 0)
-            realligne();
+            realign();
         sort(0, size - 1);
     }
 
@@ -291,7 +298,7 @@ private:
      * @post All elements originally in data are present in the same number.
      * @post All elements originally in data are present in the same order.
      */
-    void realligne() {
+    void realign() {
         for (size_t i = size; i > 0; i--)
             data[i] = data[(head + i) % capacity];
         head = 0;

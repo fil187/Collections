@@ -24,8 +24,6 @@
 template <std::totally_ordered T, typename F>
 class MyBTreeMap {
 
-private:
-
     BinaryTreeMapEntry<T, F>* root;
     size_t size;
 
@@ -34,7 +32,9 @@ public:
     /**
      * @brief Constructs an empty map.
      */
-    MyBTreeMap(): root(nullptr), size(0) {}
+    MyBTreeMap() :
+        root(nullptr), size(0)
+    {}
 
     /**
      * @note Copying is disabled because the container owns dynamically
@@ -55,7 +55,9 @@ public:
      * @post All allocated memory owned by `source` are now owned by this map.
      * @post `source` no longer owns the allocated memory.
      */
-    MyBTreeMap(MyBTreeMap<T, F>&& source) noexcept : root(source.root), size(source.size) {
+    MyBTreeMap(MyBTreeMap<T, F>&& source) noexcept :
+        root(source.root), size(source.size)
+    {
         source.root = nullptr;
         source.size = 0;
     }
