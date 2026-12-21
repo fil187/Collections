@@ -12,11 +12,11 @@
  *
  * @invariant `capacity > 0`
  * @invariant `size <= capacity`
- * @invariant `head < capacity`
+ * @invariant `0 <= head < capacity`
  * @invariant `data != nullptr`
- * @invariant `size` is always greater then 25% of capacity iff `capacity <= DEFAULT_CAPACITY`
- * @invariant For every `0 <= i < size`, `data[(head + i) % capacity]` stores the `ith` element of the deque.
- * @invariant data points to an allocated array of exactly `capacity` elements `T`.
+ * @invariant `size` is always greater than 25% of capacity iff `capacity <= DEFAULT_CAPACITY`
+ * @invariant For every `0 <= i < size`, the `ith` element of the deque is stored at index `(head + i) mod capacity`.
+ * @invariant data points to an allocated array of exactly `capacity` elements of type `T`.
  */
 template <std::copyable T>
 class MyDeque {
