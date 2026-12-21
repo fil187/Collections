@@ -14,8 +14,8 @@
  * @invariant If `head` then `head->previous == nullptr`.
  * @invariant If `tail` then `tail->next == nullptr`.
  * @invariant `head` and `tail` belong to the same connected chain of nodes.
- * @invariant Starting from head and repeatedly following next reaches exactly length nodes and ends at tail.
- * @invariant Starting from tail and repeatedly following previous reaches exactly length nodes and ends at head.
+ * @invariant Starting from head and repeatedly following `next` reaches exactly length nodes and ends at tail.
+ * @invariant Starting from tail and repeatedly following `previous` reaches exactly length nodes and ends at head.
  */
 template <typename T>
 class MyLinkedList {

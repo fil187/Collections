@@ -16,7 +16,7 @@
  * @invariant `data != nullptr`
  * @invariant `size` is always greater than 25% of capacity iff `capacity <= DEFAULT_CAPACITY`
  * @invariant data points to an allocated array of exactly `capacity` elements `T`.
- * @invariant every parent node has a value less than or equal to its children
+ * @invariant every parent node has a value less than or equal to its children,
  *            `data[k] <= data[2k + 1]` and `data[k] <= data[2k + 2]`
  * @invariant minimum value in the heap is first in the queue (at the root)
  */

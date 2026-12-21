@@ -14,7 +14,7 @@
  * @invariant `size <= capacity`
  * @invariant `data != nullptr`
  * @invariant `size` is always greater than 25% of capacity iff `capacity <= DEFAULT_CAPACITY`
- * @invariant data points to an allocated array of exactly `capacity` elements `T`.
+ * @invariant data points to an allocated array of exactly `capacity` elements of type `T`.
  */
 template <std::copyable T>
 class MyVector {
