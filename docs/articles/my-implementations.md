@@ -1,11 +1,11 @@
 ﻿# My Implementations
 
-## About
+### About
 
 As previously stated this project is part of a learning exercise.
 This page contains information over the development of each subproject, such as explanations of what I learned and extra metrial I used.
 
-## Extra learning material and AI
+### Extra learning material and AI
 
 All code in this project was written by me. `g++` compilation errors and some code snippets where sent to AI to understand / identify issues in my implementations.
 Other extra material where used such as the example implementation of [GeeksforGeeks](https://www.geeksforgeeks.org/).
