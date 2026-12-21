@@ -72,7 +72,7 @@ public:
      * @throw std::out_of_range if i greater than or equal to the length of this list.
      * @return the element at the specified index.
      */
-    T& operator[] (size_t idx) {
+    T& operator[] (const size_t idx) {
         if (idx >= length)
             throw std::out_of_range("index out of range");
 

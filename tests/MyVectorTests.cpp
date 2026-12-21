@@ -19,8 +19,8 @@ protected:
     static inline const std::string s_array_1[40] = {"alpha", "bravo", "charlie", "delta", "echo", "foxtrot", "golf", "hotel", "india", "juliet", "kilo", "lima", "mike", "november", "oscar", "papa", "quebec", "romeo", "sierra", "tango", "uniform", "victor", "whiskey", "xray", "yankee", "zulu", "crimson", "emerald", "sapphire", "amber", "violet", "silver", "gold", "bronze", "copper", "onyx", "pearl", "ruby", "topaz", "jade"};
     static inline const std::string s_array_2[60] = {"apple", "banana", "cherry", "dragonfruit", "elderberry", "fig", "grape", "honeydew", "kiwi", "lemon", "mango", "nectarine", "orange", "papaya", "quince", "raspberry", "strawberry", "tangerine", "ugli", "vanilla", "watermelon", "xigua", "yam", "zucchini", "apricot", "blackberry", "coconut", "date", "eggplant", "feijoa", "guava", "hazelnut", "iceberg", "jackfruit", "kumquat", "lime", "mulberry", "nutmeg", "olive", "peach", "pear", "pineapple", "plum", "pomegranate", "radish", "spinach", "tomato", "turnip", "walnut", "yambean", "artichoke", "broccoli", "cabbage", "carrot", "celery", "cucumber", "garlic", "lettuce", "onion", "pepper"};
 
-    size_t get_len_1() { return 40; }
-    size_t get_len_2() { return 60; }
+    static size_t get_len_1() { return 40; }
+    static size_t get_len_2() { return 60; }
 
     /**
      * @return The array number `1` of the corresponding type.
