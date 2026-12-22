@@ -28,9 +28,9 @@ This implementation can be seen as an expansion of my `String` implementation.
 
 A heap allocated collection of any type **T**, scalable in both ends.
 This implementation can be seen as an expansion of my `Vector` implementation but in additions of the push and pop operations performed at the end of the stack, it can also push and pop at the front in constant time.
-In the vector implementation the **first** element is at index **0** and the **i***th* element is at index **i**.
+In the vector implementation the **first** element is at index **0** and the **`ith`** element is at index **i**.
 This is why the vector implementation can only be scaled from the back.
-In the queue implementation the first element is situated at index **head** with `0 <= head < capacity`, the **i***th* index is situated at `(head + i) mod capacity`.
+In the queue implementation the first element is situated at index **head** with `0 <= head < capacity`, the **`ith`** index is situated at `(head + i) mod capacity`.
 
 - **`push_front`**: `head = (head - 1) mod capacity`, `size = size + 1` the element is stored at index `head`
 - **`pop_front`**: `head = (head + 1) mod capacity`, `size = size - 1`
@@ -41,16 +41,28 @@ Since the size determines the number of stored elements in the array, the data i
 
 ## MyLinkedList
 
-A heap allocated scalable doubly linked list. this class implements methods similar to the `Deque` ie: it can be scaled from both ends.
+A heap allocated scalable doubly linked list. 
+This class implements methods similar to the `Deque` ie: it can be scaled from both ends.
 A doubly linked list is a sequence of nodes holding data of any type **T** as well as information about the previous and next nodes.
 The first node cold the **head** and the last node is called the **tail**.
-The **i***th* element in the list is the data stored in the **i***th* connected node *starting from the head*.
+The **`ith`** element in the list is the data stored in the **`ith`** connected node *starting from the head*.
 This implementation does not need to be reallocated since it does not rely on an underlying data array.
-Accessing the **n***th* element in the list is O(n) complexity compared to O(1) for an array implementation of a list.
+Accessing the **`nth`** element in the list is O(n) complexity compared to O(1) for an array implementation of a list.
 
 ## MyHashSet
 
+A mutable robin hood implementation of a hashset.
+The robin hood implementation is an extension of the linear probing implementation.
+In case of collision *(the index corresponding with the hash is already occupied)* the linear probing implementation searches right *(modulo capacity)* for an empty index.
+The robin hood implementation follows the same principles, but also keeps in mind the displacement of an entry regarding the hash index.
+With the linear probing implementation it is possible to have values that are at probing distance 0 of the hash index while also having values that are at probing distance n of the hash index.
+The robin hood implementation aims to have a minimized probing distance with the hash index for all stored values.
+For insertion operations in case of collision, it searches right *(modulo capacity)* if it encounters an entry **E** with `E.distance < current_distance` the **current_value** gets inserted with **current_distance** and the algorithm continues with `current_value = E.value` and `current_distance = E.distance`.
+The operation ends when an empty slot is found.
+
 ## MyHashMap
+
+A mutable robin hood implementation of a hashmap. This implementation is an extension of the hashset implementation, where an entry has a key *(which determines it's index)* and a value.
 
 ## MyBinaryTreeSet
 
