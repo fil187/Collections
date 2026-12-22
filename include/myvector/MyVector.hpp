@@ -155,7 +155,8 @@ public:
      *
      * @post The length of this vector is increased by 1.
      * @post `element` is the last element of the vector.
-     * @post The rest of the vector remains unchanged.
+     * @post Every stored element, excluding the last one, remains unchanged.
+     *       For each `0 <= i < size - 1` the element at index i is unchanged.
      */
     void push(const T& element) {
         if (size == capacity)
@@ -174,8 +175,8 @@ public:
      * @throw std::out_of_range if the vector is empty
      * @return The removed element.
      *
-     * @post The rest of the vector remains unchanged.
      * @post The length of this vector is decreased by 1.
+     * @post For each `0 <= i < size`, the element at index i is the same as before the operation.
      */
     T pop() {
         if (size == 0)

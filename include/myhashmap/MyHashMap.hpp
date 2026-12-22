@@ -101,7 +101,7 @@ public:
      *
      * @post The size of the map is increased by 1 iff the key was not already present.
      * @post The key is present in the map, `key` is associated with `value`.
-     * @post All key-value pairs initially present in the map are still present.
+     * @post All key-value pairs, where the key is different to `key`, initially present in the map are still present.
      */
     void insert(const T& key, const F& value) {
 
@@ -178,11 +178,11 @@ public:
      * @note Average-case complexity assumes a well-distributed hash function.
      *
      * @throw std::bad_alloc if the allocation fails.
-     * @return true if the key was successfully removed, otherwise false.
+     * @return True if the key was successfully removed, otherwise false.
      *
      * @post The size of this map is decreased by 1 iff the function returns true.
      * @post `key` is not in the map.
-     * @post All key-value pairs whose key is not `key` remain in the map.
+     * @post All key-value pairs where key is not `key` remain in the map.
      */
     bool remove(const T& key) {
 

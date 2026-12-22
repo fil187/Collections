@@ -16,6 +16,9 @@
  * @invariant `head` and `tail` belong to the same connected chain of nodes.
  * @invariant Starting from head and repeatedly following `next` reaches exactly length nodes and ends at tail.
  * @invariant Starting from tail and repeatedly following `previous` reaches exactly length nodes and ends at head.
+ * @invariant The `ith` node stores the `ith` element.
+ * @invariant For `0 <= i < length`, the `ith` node is accessed by following `next` i times starting from head.
+ * @invariant For `0 <= i < length`, the `ith` node is accessed by following `previous` `length - i` times starting from tail.
  */
 template <typename T>
 class MyLinkedList {
@@ -55,7 +58,7 @@ public:
      * @brief Move Constructor.
      *
      * @post All allocated memory owned by `source` are now owned by this list.
-     * @post `source` no longer ownes the allocated memory.
+     * @post `source` no longer owns the allocated memory.
      */
     MyLinkedList(MyLinkedList<T>&& source) noexcept :
         head(source.head), tail(source.tail), length(source.length)
@@ -123,7 +126,7 @@ public:
      * @brief Move Assignment Operator.
      *
      * @post All allocated memory owned by `source` are now owned by this list.
-     * @post `source` no longer ownes the allocated memory.
+     * @post `source` no longer owns the allocated memory.
      */
     MyLinkedList<T>& operator=(MyLinkedList<T>&& source) noexcept {
         if (this == &source)
@@ -153,6 +156,7 @@ public:
      * @post The newly inserted node becomes the last node of the list.
      * @post `tail->value == value`
      * @post All elements that were in the list before the call retain their relative order.
+     *       For each `0 <= i < size - 1` the element at index i is unchanged.
      */
     void push_back(T value) {
         if (length != 0) {
@@ -176,6 +180,7 @@ public:
      * @post The newly inserted node becomes the first node of the list.
      * @post `head->value == value`
      * @post All elements that were in the list before the call retain their relative order.
+     *       For each `0 <= i < size - 1` the element at index `i + 1` is the same as the element at index `i` before the operation.
      */
     void push_front(T value) {
         if (length != 0) {
@@ -200,8 +205,8 @@ public:
      * @throw std::out_of_range if the list is empty
      * @return The value of the removed node.
      *
-     * @post All elements that were in the list before the call retain their relative order.
      * @post The length of this list is decreased by 1.
+     * @post For each `0 <= i < size`, the element at index i is the same as before the operation.
      */
     T pop_back() {
         if (length == 0)
@@ -231,8 +236,8 @@ public:
      * @throw std::out_of_range if the list is empty
      * @return The value of the removed node.
      *
-     * @post All elements that were in the list before the call retain their relative order.
      * @post The length of this list is decreased by 1.
+     * @post For each `0 <= i < size`, the element at index `i` is the same as the element at index `i + 1` before the operation.
      */
     T pop_front() {
         if (length == 0)

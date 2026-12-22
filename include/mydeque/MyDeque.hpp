@@ -128,7 +128,7 @@ public:
      *
      * @throw std::bad_alloc if the allocation fails
      *
-     * @post The contents of this deque are equal to `source`.
+     * @post The contents of this deque are equal to the contents of `source`.
      * @post The length of this deque equals the length of `source`.
      */
     MyDeque& operator=(const MyDeque& source) {
@@ -167,7 +167,8 @@ public:
      *
      * @post The length of this deque is increased by 1.
      * @post `element` is the last element of the deque.
-     * @post The rest of the deque remains unchanged.
+     * @post Every stored element, excluding the last one, remains unchanged.
+     *       For each `0 <= i < size - 1` the element at index i is unchanged.
      */
     void push_back(const T& element) {
         if (size == capacity)
@@ -185,7 +186,8 @@ public:
      *
      * @post The length of this deque is increased by 1.
      * @post `element` is the first element of the deque.
-     * @post The rest of the deque remains unchanged.
+     * @post Every stored element, excluding the first one, remains unchanged and is shifted one position to the right.
+     *       For each `0 <= i < size - 1` the element at index `i + 1` is the same as the element at index `i` before the operation.
      */
     void push_front(T element) {
         if (size == capacity)
@@ -208,7 +210,7 @@ public:
      * @return The removed element.
      *
      * @post The length of this deque is decreased by 1.
-     * @post The rest of the deque remains unchanged.
+     * @post For each `0 <= i < size`, the element at index i is the same as before the operation.
      */
     T pop_back() {
         if (size == 0)
@@ -230,7 +232,7 @@ public:
      * @return The removed element.
      *
      * @post The length of this deque is decreased by 1.
-     * @post The rest of the deque remains unchanged.
+     * @post For each `0 <= i < size`, the element at index `i` is the same as the element at index `i + 1` before the operation.
      */
     T pop_front() {
         if (size == 0)
@@ -246,8 +248,9 @@ public:
 
     /**
      * @brief Sorts the deque in increasing order
+     *
      * @note This function is only available when `T` models `std::totally_ordered`.
-     * @note The representation array is realligned if `head != 0`
+     * @note The representation array is realigned if `head != 0`
      *
      * @par Complexity
      *      O(n * log n)
