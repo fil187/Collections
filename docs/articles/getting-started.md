@@ -2,8 +2,8 @@
 
 ## Requirements
 
-- c++ 20
-- CMake 3.20
+- C++ 20
+- `CMake` version 3.20
 
 ## Using the library
 
