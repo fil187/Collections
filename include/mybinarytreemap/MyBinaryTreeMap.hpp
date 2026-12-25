@@ -16,7 +16,7 @@
  * @invariant `root == nullptr` iff `size == 0`.
  * @invariant `size` equals the number of nodes reachable from root.
  * @invariant A red node does not have a red child.
- * @invariant Every path from the root to each leaf has the same amount of black nodes.
+ * @invariant Every path from a given node to it's descendent leaves contain the same amount of black nodes.
  * @invariant All leaves are Black.
  * @invariant `entry->parent == nullptr` iff entry is the root.
  * @invariant Each value is contained in the map at most once.
