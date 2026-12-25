@@ -2,12 +2,12 @@
 
 ![Learning](https://img.shields.io/badge/learning-blue)
 
-A collection of my implementations of some data structures.<br>
+My implementation of some data structures.<br>
 This project and the individual subprojects were built as part of a learning exercise.<br> The project gave me practical experience with:
 
-- Data structures and there inner workings
+- Data structures and their inner-workings
 - Memory management in C++
-- Templating and concepts in C++
+- Templates and concepts in C++
 - Abstraction and Doxygen documentation
 - Contractual programming 
 - Building tools, `Make` and `CMake`
@@ -33,8 +33,8 @@ This repo groups up and builds upon the following projects:
 
 ## Requirements
 
-- c++ 20
-- CMake 3.20
+- C++ 20
+- `CMake` version 3.20
 
 ## Using the library
 
